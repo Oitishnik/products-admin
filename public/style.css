@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1d2433; }
+header { display: flex; align-items: baseline; gap: 12px; padding: 14px 24px; background: #1f3a5f; color: #fff; }
+header h1 { margin: 0; font-size: 20px; }
+main { max-width: 1100px; margin: 18px auto; padding: 0 16px; display: grid; gap: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+h2 { margin: 0 0 12px; font-size: 17px; }
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; }
+label { display: flex; flex-direction: column; font-size: 13px; font-weight: 600; gap: 4px; }
+.wide { grid-column: 1 / -1; }
+input, textarea, select { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid #c4cad4; border-radius: 5px; }
+input.invalid { border-color: #c62828; background: #fff5f5; }
+button { font: inherit; padding: 7px 14px; border: 0; border-radius: 5px; background: #2563eb; color: #fff; cursor: pointer; }
+button.secondary { background: #e2e6ec; color: #1d2433; }
+button.danger { background: #dc2626; }
+button.small { padding: 4px 10px; font-size: 13px; }
+.actions { display: flex; gap: 8px; }
+.errors { grid-column: 1 / -1; margin: 0; padding-left: 18px; color: #c62828; font-size: 14px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; }
+.sort { background: #e2e6ec; color: #1d2433; }
+.sort.active { background: #1f3a5f; color: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e5e8ee; vertical-align: top; }
+th { background: #f6f7f9; }
+td.num { text-align: right; white-space: nowrap; }
+.muted { color: #7a8394; font-weight: 400; font-size: 13px; }
+header .muted { color: #c9d3e3; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.yes { background: #dcfce7; color: #166534; } .badge.no { background: #fee2e2; color: #991b1b; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #1f3a5f; color: #fff; padding: 10px 16px; border-radius: 6px; }
