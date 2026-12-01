@@ -6,7 +6,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 5173;
 const DATA = path.join(__dirname, 'data.json');
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 
 function load() {
   if (!fs.existsSync(DATA)) return [];
