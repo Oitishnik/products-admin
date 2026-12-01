@@ -6,7 +6,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 5173;
 const DATA = path.join(__dirname, 'data.json');
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 function load() {
   if (!fs.existsSync(DATA)) return [];
@@ -43,7 +43,8 @@ function normalize(p) {
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'Content-Type': type });
-  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+  // BUG-1 fix: Buffer (вміст статичних файлів) віддаємо як є, а не через JSON.stringify
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
 function readBody(req) {
