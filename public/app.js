@@ -46,9 +46,15 @@ async function loadList() {
   window.__products = data;
 }
 
+// BUG-2 fix: сьогоднішня дата за локальним часом користувача (toISOString() дає дату в UTC)
+function todayLocal(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 function resetForm() {
   form.reset(); editingId = null; showErrors([]);
-  $('#f-date').value = new Date().toISOString().slice(0, 10);
+  $('#f-date').value = todayLocal();
   $('#formTitle').textContent = 'Додати товар'; $('#btn-save').textContent = 'Додати'; $('#btn-cancel').hidden = true;
 }
 
