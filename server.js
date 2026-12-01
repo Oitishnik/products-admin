@@ -6,7 +6,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 5173;
 const DATA = path.join(__dirname, 'data.json');
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 
 function load() {
   if (!fs.existsSync(DATA)) return [];
@@ -32,7 +32,7 @@ function validate(p) {
 
 function normalize(p) {
   return {
-    id: String(p.id),
+    id: String(p.id).trim(),             // BUG-3 fix (#1): пробіли на краях ID обрізаються
     name: String(p.name).trim(),
     description: p.description ? String(p.description).trim() : '',
     price: Number(p.price),
@@ -76,7 +76,7 @@ const server = http.createServer(async (req, res) => {
       const p = await readBody(req);
       if (!p) return send(res, 400, { errors: ['Некоректний JSON'] });
       const errors = validate(p);
-      if (items.some((x) => x.id === String(p.id))) errors.push('Товар з таким ID вже існує');
+      if (items.some((x) => x.id.trim() === String(p.id).trim())) errors.push('Товар з таким ID вже існує');
       if (errors.length) return send(res, 400, { errors });
       const item = normalize(p);
       items.push(item);
@@ -95,7 +95,8 @@ const server = http.createServer(async (req, res) => {
       const p = await readBody(req);
       if (!p) return send(res, 400, { errors: ['Некоректний JSON'] });
       const errors = validate(p);
-      if (String(p.id) !== id && items.some((x) => x.id === String(p.id))) errors.push('Товар з таким ID вже існує');
+      const newId = String(p.id).trim();
+      if (newId !== id.trim() && items.some((x) => x.id.trim() === newId)) errors.push('Товар з таким ID вже існує');
       if (errors.length) return send(res, 400, { errors });
       items[idx] = normalize(p);
       save(items);
