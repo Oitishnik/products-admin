@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адмін-панель — Товари</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Адмін-панель · Товари</h1><span id="version" class="muted"></span></header>
+  <main>
+    <section class="card">
+      <h2 id="formTitle">Додати товар</h2>
+      <form id="form" novalidate>
+        <label>ID*<input name="id" id="f-id" placeholder="напр. P-001"></label>
+        <label>Name*<input name="name" id="f-name" placeholder="Назва товару"></label>
+        <label class="wide">Description<textarea name="description" id="f-description" rows="2" placeholder="Опис"></textarea></label>
+        <label>Price, грн*<input name="price" id="f-price" placeholder="0.00"></label>
+        <label>Date Added*<input name="dateAdded" id="f-date" type="date"></label>
+        <label>Sklad*
+          <select name="sklad" id="f-sklad"><option value="1">1 — є на складі</option><option value="0">0 — немає</option></select>
+        </label>
+        <div class="actions wide">
+          <button type="submit" id="btn-save">Додати</button>
+          <button type="button" id="btn-cancel" class="secondary" hidden>Скасувати</button>
+        </div>
+        <ul id="errors" class="errors"></ul>
+      </form>
+    </section>
+    <section class="card">
+      <div class="toolbar">
+        <h2>Список товарів <span id="count" class="muted"></span></h2>
+        <span>Сортування:
+          <button type="button" class="sort" data-sort="name">Name <span></span></button>
+          <button type="button" class="sort" data-sort="price">Price <span></span></button>
+        </span>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Price, грн</th><th>Date Added</th><th>Sklad</th><th>Дії</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>Товарів ще немає.</p>
+    </section>
+    <div id="toast" class="toast" hidden></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
